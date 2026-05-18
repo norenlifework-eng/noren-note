@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理想の人と出会うノート術</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:    #FAF6EF;
+  --beige:    #F2E8D9;
+  --tan:      #E0C9A8;
+  --terra:    #C96B3A;
+  --text:     #2E2118;
+  --text-mid: #6B4F3A;
+  --text-lt:  #A08060;
+  --white:    #FFFDF9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  padding: 32px 16px 80px;
+  -webkit-text-size-adjust: 100%;
+}
+.page { max-width: 640px; margin: 0 auto; }
+
+/* COVER */
+.cover {
+  background: var(--white);
+  border: 1.5px solid var(--tan);
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 150px; height: 150px;
+  background: var(--beige);
+  border-radius: 50%;
+  opacity: .5;
+  pointer-events: none;
+}
+.cover-eye {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--terra);
+  margin-bottom: 10px;
+}
+.cover-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+.cover-body {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 2;
+}
+.cover-body p { margin-bottom: 8px; }
+.cover-body p:last-child { margin-bottom: 0; }
+
+/* DECO */
+.deco { text-align: center; color: var(--tan); font-size: 15px; letter-spacing: .3em; margin: 4px 0 12px; }
+
+/* STEP CARD */
+.step {
+  background: var(--white);
+  border: 1.5px solid var(--tan);
+  border-radius: 20px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--beige);
+}
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--white);
+  background: var(--terra);
+  border-radius: 99px;
+  padding: 4px 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.step-icon { font-size: 20px; flex-shrink: 0; }
+.step-title { font-size: 15px; font-weight: 700; }
+
+.step-body { padding: 20px 22px; }
+
+/* WHY */
+.why {
+  background: var(--beige);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.why-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--terra);
+  margin-bottom: 8px;
+}
+.why-body { font-size: 13px; color: var(--text-mid); line-height: 2; }
+.why-body p { margin-bottom: 8px; }
+.why-body p:last-child { margin-bottom: 0; }
+
+/* ACTION TEXT */
+.action { font-size: 14px; line-height: 2; margin-bottom: 0; }
+.action p { margin-bottom: 10px; }
+.action p:last-child { margin-bottom: 0; }
+.accent { color: var(--terra); font-weight: 700; }
+
+/* BULLET LIST */
+.blist {
+  list-style: none;
+  border-left: 2.5px solid var(--tan);
+  padding-left: 16px;
+  margin: 12px 0;
+}
+.blist li { font-size: 14px; line-height: 1.9; color: var(--text-mid); }
+
+/* EXAMPLE SECTION */
+.ex-wrap {
+  border-top: 1px solid var(--beige);
+  padding: 18px 22px 22px;
+}
+.ex-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-lt);
+  letter-spacing: .08em;
+  margin-bottom: 12px;
+}
+
+/* カード（タグ上・テキスト下） */
+.ex-col { display: flex; flex-direction: column; gap: 10px; }
+.ex-card {
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.ex-card.love   { background: #FDF0EA; border: 1px solid #F0C4A8; }
+.ex-card.work   { background: #EEF3EC; border: 1px solid #C0D4B8; }
+.ex-card.friend { background: #EBF0F5; border: 1px solid #B8CCDA; }
+
+.ex-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 3px 12px;
+  margin-bottom: 10px;
+}
+.love   .ex-tag { background: #F5C4A0; color: #7A3010; }
+.work   .ex-tag { background: #B8D4B0; color: #2A5230; }
+.friend .ex-tag { background: #B4C8DA; color: #1E3C50; }
+
+.ex-sit {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.8;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed rgba(0,0,0,.12);
+}
+.ex-ins {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.8;
+}
+.ex-ins::before { content: '→ '; color: var(--terra); font-weight: 700; }
+
+/* シンプルカード（→なし） */
+.ex-simple { font-size: 13px; color: var(--text); line-height: 1.8; }
+
+/* SUMMARY */
+.summary {
+  background: var(--white);
+  border: 1.5px solid var(--tan);
+  border-radius: 20px;
+  padding: 26px 28px;
+  margin-bottom: 16px;
+}
+.summary-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.s-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.s-row:last-child { margin-bottom: 0; }
+.s-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--terra);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* CLOSING */
+.closing {
+  background: var(--terra);
+  border-radius: 20px;
+  padding: 36px 28px;
+  text-align: center;
+  color: var(--white);
+}
+.closing-main {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.closing-sub { font-size: 13px; line-height: 2; opacity: .9; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <p class="cover-eye">🌷 NOTE GUIDE</p>
+    <h1 class="cover-title">理想の人と出会う<br>ノート術</h1>
+    <div class="cover-body">
+      <p>素敵な人がいない、ご縁がない<br>と感じることはないでしょうか？</p>
+      <p>そんな時は、<br>出会いより先に見直すべきことがあります 💭</p>
+      <p>このノートで、自分の内側から<br>出会いを変えていきましょう ˊ˗</p>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="badge">STEP 1</span>
+      <span class="step-icon">🌼</span>
+      <p class="step-title">自分の理想を洗い出す</p>
+    </div>
+    <div class="step-body">
+      <div class="why">
+        <div class="why-label">💫 なんでこれをやるの？</div>
+        <div class="why-body">
+          <p>「理想の人は？」と聞かれると<br>「優しい人」「誠実な人」などと<br>ついつい答えたくなりませんか？ 🥺</p>
+          <p>でもこれは、<br>本当の気持ちではないかもしれません。</p>
+          <p>過去の記憶から引き出すことで、<br>頭ではなく感覚で本当の理想に気づけます ˊ˗</p>
+        </div>
+      </div>
+      <div class="action">
+        <p>まず「過去に心地よかった関係性」を<br>思い出すところから始めましょう ✍🏻</p>
+        <ul class="blist">
+          <li>🫂 一緒にいて自然に笑えた人</li>
+          <li>🤝 何も飾らなくてよかった関係</li>
+          <li>🌿 別れたあとも心に残っている縁……</li>
+        </ul>
+        <p>その記憶の中に、<br><span class="accent">本当に求めているものが眠っています 🌸</span></p>
+      </div>
+    </div>
+    <div class="ex-wrap">
+      <p class="ex-label">〰︎✍🏻 記入例</p>
+      <div class="ex-col">
+        <div class="ex-card love">
+          <span class="ex-tag">💐 恋愛</span>
+          <p class="ex-sit">元カレは話を最後まで聞いてくれた。否定せず「そうなんだね」と受け止めてくれるのが心地よかった。</p>
+          <p class="ex-ins">自分の言葉を大切に扱ってくれる人が求めているものかも。</p>
+        </div>
+        <div class="ex-card work">
+          <span class="ex-tag">🧸 仕事</span>
+          <p class="ex-sit">前の職場で働きやすかった上司は、失敗しても責めず「次どうするか」を一緒に考えてくれた。</p>
+          <p class="ex-ins">前向きに物事を捉える人と仕事がしたいのかもしれない。</p>
+        </div>
+        <div class="ex-card friend">
+          <span class="ex-tag">🦦 友人</span>
+          <p class="ex-sit">久々に会ってもすぐ元通りの友人がいた。「気を遣わなきゃ」と思ったことが一度もない。</p>
+          <p class="ex-ins">素の自分でいられる関係が理想なのかも。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="deco">· · ·</div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="badge">STEP 2</span>
+      <span class="step-icon">☕️</span>
+      <p class="step-title">現状を書き出す</p>
+    </div>
+    <div class="step-body">
+      <div class="why">
+        <div class="why-label">💫 なんでこれをやるの？</div>
+        <div class="why-body">
+          <p>行きたい場所（理想）が決まっても、<br>今自分がどこにいるかを把握していなければ迷子になります 🪐</p>
+          <p>現状を正直に書き出すことで、<br>理想との距離が初めて見えてきます ˊ˗</p>
+        </div>
+      </div>
+      <div class="action">
+        <p><span class="accent">この生活の延長線上に、<br>その人と出会う可能性はありますか？ 💭</span></p>
+      </div>
+    </div>
+    <div class="ex-wrap">
+      <p class="ex-label">〰︎✍🏻 記入例</p>
+      <div class="ex-col">
+        <div class="ex-card love">
+          <span class="ex-tag">💐 恋愛</span>
+          <p class="ex-simple">毎日仕事と家の往復。休日は一人でNetflix。今の生活で新しい人と出会う接点はほぼゼロ。</p>
+        </div>
+        <div class="ex-card work">
+          <span class="ex-tag">🧸 仕事</span>
+          <p class="ex-simple">フリーランスで家作業がほとんど。業界の人と話すのは月1〜2回のオンラインMTGのみ。</p>
+        </div>
+        <div class="ex-card friend">
+          <span class="ex-tag">🦦 友人</span>
+          <p class="ex-simple">社会人になってから新しい友人ができていない。既存の友人とも年に数回会う程度。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="deco">· · ·</div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="badge">STEP 3</span>
+      <span class="step-icon">🪸</span>
+      <p class="step-title">理想の人とはどこで会える？</p>
+    </div>
+    <div class="step-body">
+      <div class="why">
+        <div class="why-label">💫 なんでこれをやるの？</div>
+        <div class="why-body">
+          <p>「出会いを増やそう」と思うと<br>手段から考えてしまいがちです。</p>
+          <p>でも自分に合わない場所に行き続けても<br>疲弊するだけ…. 🥹</p>
+          <p>「自分が自然体でいられる場所」を起点にすると、無理なく続けられて自分らしさが伝わりやすくなります ˊ˗</p>
+        </div>
+      </div>
+      <div class="action">
+        <p>コミュニティ、サービス、アプリ……<br>選択肢はたくさんあります 🌟</p>
+        <p>選択肢が多いからこそ、以下を考えてみてほしいです。</p>
+        <p><span class="accent">「自分が自然体でいられる場所はどこか」✨</span></p>
+        <p>自分らしくいられる場所に、<br>求めている人がいる可能性は高いのです。<br>その感覚を手がかりに、場所を選んでみましょう 🌿</p>
+      </div>
+    </div>
+    <div class="ex-wrap">
+      <p class="ex-label">〰︎✍🏻 記入例</p>
+      <div class="ex-col">
+        <div class="ex-card love">
+          <span class="ex-tag">💐 恋愛</span>
+          <p class="ex-sit">大人数の合コンより少人数で深く話せる場が自分らしい気がする。</p>
+          <p class="ex-ins">読書会・少人数の趣味コミュニティが合っているかも。</p>
+        </div>
+        <div class="ex-card work">
+          <span class="ex-tag">🧸 仕事</span>
+          <p class="ex-sit">オンラインより対面のほうが本音で話せる感覚がある。</p>
+          <p class="ex-ins">業界の小規模な勉強会や対面イベントが向いているかも。</p>
+        </div>
+        <div class="ex-card friend">
+          <span class="ex-tag">🦦 友人</span>
+          <p class="ex-sit">何かを一緒に作る・学ぶ場のほうが自然と仲良くなれる気がする。</p>
+          <p class="ex-ins">ワークショップや習い事が合っているかも。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="deco">· · ·</div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="badge">STEP 4</span>
+      <span class="step-icon">🌻</span>
+      <p class="step-title">一番効果がありそうなことに絞るなら？</p>
+    </div>
+    <div class="step-body">
+      <div class="why">
+        <div class="why-label">💫 なんでこれをやるの？</div>
+        <div class="why-body">
+          <p>「あれもこれも」と思うと、<br>結局何もできずに終わります。</p>
+          <p>一つに絞ることで行動のハードルが下がり、<br>続けやすくなります ˊ˗</p>
+        </div>
+      </div>
+    </div>
+    <div class="ex-wrap">
+      <p class="ex-label">〰︎✍🏻 記入例</p>
+      <div class="ex-col">
+        <div class="ex-card love">
+          <span class="ex-tag">💐 恋愛</span>
+          <p class="ex-simple">読書会に月1回参加してみる</p>
+        </div>
+        <div class="ex-card work">
+          <span class="ex-tag">🧸 仕事</span>
+          <p class="ex-simple">業界の勉強会に来月申し込んでみる</p>
+        </div>
+        <div class="ex-card friend">
+          <span class="ex-tag">🦦 友人</span>
+          <p class="ex-simple">気になっていたワークショップに一人で行ってみる</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="deco">· · ·</div>
+
+  <!-- STEP 5 -->
+  <div class="step">
+    <div class="step-head">
+      <span class="badge">STEP 5</span>
+      <span class="step-icon">🌟</span>
+      <p class="step-title">何をするか決める（小さなことでOK）</p>
+    </div>
+    <div class="step-body">
+      <div class="why">
+        <div class="why-label">💫 なんでこれをやるの？</div>
+        <div class="why-body">
+          <p>動かないと何も変わりません。</p>
+          <p>でも「完璧な行動」を探しているうちに<br>時間だけが過ぎていきます 🥹</p>
+          <p>どんなに小さくていい。<br>今日できるアクションを一つ決めることが、<br>出会いを変える最初の一歩です 🌱</p>
+        </div>
+      </div>
+    </div>
+    <div class="ex-wrap">
+      <p class="ex-label">〰︎✍🏻 記入例</p>
+      <div class="ex-col">
+        <div class="ex-card love">
+          <span class="ex-tag">💐 恋愛</span>
+          <p class="ex-simple">今夜、読書会のイベントページを検索して申し込みページを開く</p>
+        </div>
+        <div class="ex-card work">
+          <span class="ex-tag">🧸 仕事</span>
+          <p class="ex-simple">明日の昼休みに、勉強会の次回開催日を調べる</p>
+        </div>
+        <div class="ex-card friend">
+          <span class="ex-tag">🦦 友人</span>
+          <p class="ex-simple">気になっているワークショップのInstagramをフォローする</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <p class="summary-title">🌷 まとめ</p>
+    <div class="s-row"><span class="s-dot">1</span><span>🌼 過去の記憶から、本当の理想を引き出す</span></div>
+    <div class="s-row"><span class="s-dot">2</span><span>☕️ 今の生活を正直に見つめる</span></div>
+    <div class="s-row"><span class="s-dot">3</span><span>🪸 自然体でいられる場所を起点に考える</span></div>
+    <div class="s-row"><span class="s-dot">4</span><span>🌻 一つに絞って行動を決める</span></div>
+    <div class="s-row"><span class="s-dot">5</span><span>🌟 今日できる小さな一歩を動く</span></div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <p class="closing-main">理想の人との出会いは<br>運ではなく設計できます 🌷</p>
+    <p class="closing-sub">
+      このノートが、あなたの出会いを<br>変えるきっかけになれば嬉しいです 💐💭<br>
+      やってみた感想は、ぜひDMで教えてください 💌 ˊ˗
+    </p>
+    <a href="https://www.instagram.com/noren_journal/" style="display:inline-block; margin-top:20px; background:rgba(255,255,255,0.2); color:#fff; font-size:13px; font-weight:700; text-decoration:none; border-radius:99px; padding:8px 20px; letter-spacing:.04em;">📸 @noren_journal</a>
+  </div>
+
+</div>
+</body>
+</html>
